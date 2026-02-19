@@ -1,6 +1,6 @@
 # Claude Skills
 
-Een verzameling aangepaste skills voor gebruik van Claude Code binnen Odions.
+Een verzameling aangepaste skills voor gebruik van Claude Code binnen Odion.
 
 ## Wat zijn skills?
 
