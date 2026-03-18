@@ -13,6 +13,36 @@ Odion's visual identity is described as: **"De kleuren van Odion zijn warm, vrie
 
 White is explicitly an important part of the brand identity — use white as background wherever possible.
 
+## Logo
+
+The Odion logo consists of two parts:
+- **Wordmark:** "Odion" in a purple serif font
+- **Icon:** Two interlocking abstract human figures — one in purple, one in coral-red (#EA5045) — representing connection, care, and collaboration
+
+**Files available:**
+- `assets/odion-logo.svg` — vector version (preferred for web, scales perfectly)
+- `assets/odion-logo.png` — raster version (1423x482px)
+
+**Usage in headers:**
+```html
+<nav>
+  <img src="assets/odion-logo.svg" alt="Odion" class="nav-logo" height="40">
+</nav>
+```
+
+```css
+.nav-logo {
+  height: 40px;
+  width: auto;
+}
+```
+
+**Logo rules:**
+- Always use on a white or very light background
+- Minimum height: 32px for web
+- Do not alter colors, stretch, or rotate the logo
+- Ensure sufficient whitespace around the logo
+
 ## Official Brand Colors
 
 ```css
