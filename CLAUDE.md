@@ -32,6 +32,13 @@ python -I onsdb/scripts/extract_schema.py pad/naar/onsdb-XXXX.pdf
 - Controleer of het aantal tabellen overeenkomt met de inhoudsopgave van de PDF. Slechts een handvol `lst_*`-tabellen mag zonder kolommen zijn.
 - Vervang de PDF in `references/` en werk het versienummer bij in `SKILL.md`, `docs/onsdb.md` en `README.md`.
 
+## odion-data-platform en odion-powerbi-rapporten
+
+- De twee skills horen bij elkaar: odion-data-platform kent de marts (catalogus en conventies), odion-powerbi-rapporten bouwt de rapporten en verwijst voor marts naar odion-data-platform.
+- odion-data-platform haalt bij gebruik zelf de nieuwste marts op van `main`. `references/marts-catalogus.md` is alleen een reservekopie. Ververs die met `scripts/genereer_marts_catalogus.py` op een verse clone (leest alleen YAML; PyYAML staat niet in de standaard-Python hier, gebruik een venv in de scratchpad).
+- Test in odion-powerbi-rapporten `scripts/nieuw_rapport.py` met `assets/voorbeeld-specificatie.json` in de scratchpad. Dat moet 6 pagina's, 94 visuals en 8 tabellen opleveren.
+- Zet nooit de servernaam van de database in een skill of in de documentatie. Gegenereerde projecten gebruiken de parameter `Server` met de waarde `<servernaam>`.
+
 ## Privacy (AVG)
 
 - Lees nooit data uit een database: geen queries uitvoeren, geen `dbt show`. Alleen schema's en documentatie.
