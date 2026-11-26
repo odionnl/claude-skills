@@ -11,7 +11,7 @@ Aangepaste skills voor het gebruik van Claude binnen Odion. Een skill geeft Clau
 
 ## Installeren en beheren
 
-De skills zijn als organisatieskill beschikbaar voor iedereen bij Odion. Een beheerder (Owner) uploadt de ZIP via claude.ai → **Admin settings** → **Capabilities** → **Skills**.
+De skills zijn als organisatieskill beschikbaar voor iedereen bij Odion. Een beheerder (Owner) uploadt de ZIP via [claude.ai/admin-settings/skills](https://claude.ai/admin-settings/skills).
 
 In [docs/beheer.md](docs/beheer.md) staan de volledige stappen voor installeren, bijwerken, aanpassen en nieuwe skills maken.
 

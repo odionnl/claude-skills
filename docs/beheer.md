@@ -9,19 +9,28 @@ Een organisatieskill wordt één keer door een beheerder geüpload en is daarna 
 Hieronder staan de stappen, met odion-huisstijl als voorbeeld:
 
 1. **Download de ZIP** uit deze repository: [skills/odion-huisstijl.zip](../skills/odion-huisstijl.zip).
-2. Ga naar [claude.ai](https://claude.ai) → **Admin settings** → **Capabilities**.
-3. Controleer dat **Code execution and file creation** aanstaat voor de organisatie. Skills werken niet zonder deze optie.
-4. Controleer dat **Skills** aanstaat voor de organisatie.
-5. Klik bij de organisatieskills op **Upload skill** en kies `odion-huisstijl.zip`.
-6. Controleer na het uploaden dat de skill in de lijst staat met de juiste naam en beschrijving.
-7. Laat een collega controleren of de skill zichtbaar is onder **Settings** → **Capabilities** → **Skills**. Organisatieskills staan daar standaard aan; gebruikers kunnen ze zelf uitzetten.
-8. Test de skill met de testvraag uit de documentatie van de skill.
+2. Ga naar [claude.ai/admin-settings/skills](https://claude.ai/admin-settings/skills).
+3. Controleer dat skills aanstaan voor de organisatie, en dat **Code execution and file creation** aanstaat onder **Admin settings** → **Capabilities**. Skills werken niet zonder deze optie.
+4. Klik op **Upload skill** en kies `odion-huisstijl.zip`.
+5. Controleer dat de skill in de lijst staat onder **Organization library**, met de juiste naam en beschrijving.
+6. Stel via het **⋯**-menu → **Default access** in wie de skill krijgt. Kies **Installed by default** als de skill voor iedereen automatisch aan moet staan. In de lijst staat dan *Everyone · installed by default*.
+7. Test de skill met de testvraag uit de documentatie van de skill.
 
 ### Een organisatieskill bijwerken
 
 1. Pas de skill aan (zie [Een skill aanpassen](#een-skill-aanpassen)) en commit de nieuwe ZIP.
-2. Upload de nieuwe ZIP via **Admin settings** → **Capabilities** → **Skills**. Vervang de bestaande skill met dezelfde naam, of verwijder eerst de oude versie en upload daarna de nieuwe.
-3. Test de skill opnieuw.
+2. Ga naar [claude.ai/admin-settings/skills](https://claude.ai/admin-settings/skills) en klik bij de skill op het **⋯**-menu.
+3. Kies **Upload new version** en upload de nieuwe ZIP. Het versienummer in de lijst gaat dan omhoog (bijvoorbeeld van v1 naar v2).
+4. Test de skill opnieuw.
+
+![Het ⋯-menu van een organisatieskill op de beheerpagina](images/admin-skills-menu.png)
+
+Andere handige opties in dit menu:
+
+- **Version history**: eerdere versies bekijken
+- **View files**: controleren welke bestanden er in de geüploade skill zitten
+- **Copy link for members**: een link naar de skill delen met collega's
+- **Remove from library**: de skill voor de hele organisatie verwijderen
 
 ## Een skill voor jezelf installeren
 
