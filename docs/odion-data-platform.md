@@ -66,7 +66,7 @@ De marts zijn het vaste koppelpunt tussen twee rollen:
 ## Samenhang met andere skills
 
 - **odion-powerbi-rapporten** gebruikt deze skill om marts en kolommen te kiezen. Installeer daarom altijd beide skills.
-- **onsdb** beschrijft de Ons-brondatabase. Die gebruik je voor stagingmodellen; deze skill voor alles vanaf de marts.
+- **onsdb** beschrijft de Ons-brondatabase. Claude gebruikt die bij een mart-aanvraag om aan te geven uit welke Ons-tabel de data kan komen, en bij het bouwen als die data nog niet in staging staat. Installeer onsdb daarom ook. ORTEC en RPA-audits vallen er niet onder.
 
 ## Privacy en AVG
 
