@@ -36,7 +36,8 @@ python -I onsdb/scripts/extract_schema.py pad/naar/onsdb-XXXX.pdf
 
 - De twee skills horen bij elkaar: odion-data-platform kent de marts (catalogus en conventies), odion-powerbi-rapporten bouwt de rapporten en verwijst voor marts naar odion-data-platform.
 - odion-data-platform haalt bij gebruik zelf de nieuwste marts op van `main`. `references/marts-catalogus.md` is alleen een reservekopie. Ververs die met `scripts/genereer_marts_catalogus.py` op een verse clone (leest alleen YAML; PyYAML staat niet in de standaard-Python hier, gebruik een venv in de scratchpad).
-- Test in odion-powerbi-rapporten `scripts/nieuw_rapport.py` met `assets/voorbeeld-specificatie.json` in de scratchpad. Dat moet 6 pagina's, 94 visuals en 8 tabellen opleveren.
+- odion-powerbi-rapporten is algemeen: `assets/sjabloon-specificatie.json` is het startpunt, Feitelijk geleverde zorg staat alleen als voorbeeld in `assets/voorbeelden/`. Zet geen rapportspecifieke inhoud in `SKILL.md`, `assets/projectbestanden/` of `assets/huisstijl/`.
+- Test `scripts/nieuw_rapport.py` in de scratchpad met beide specificaties: sjabloon = 2 pagina's, 31 visuals, 3 tabellen; voorbeeld = 6 pagina's, 94 visuals, 8 tabellen.
 - Zet nooit de servernaam van de database in een skill of in de documentatie. Gegenereerde projecten gebruiken de parameter `Server` met de waarde `<servernaam>`.
 
 ## Privacy (AVG)

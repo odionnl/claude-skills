@@ -20,9 +20,13 @@ odion-powerbi-rapporten.zip
     │   ├── privacy-en-avg.md
     │   └── pbip-opmaakpatronen.md
     ├── assets/
-    │   ├── voorbeeld-specificatie.json
-    │   ├── odion-powerbi-thema.json
-    │   └── basisproject/      (het rapport Feitelijk geleverde zorg als PBIP-project)
+    │   ├── sjabloon-specificatie.json
+    │   ├── huisstijl/           (thema Odion.json, logo en vormen)
+    │   ├── projectbestanden/    (CLAUDE.md, .claude/ en .gitignore voor elk project)
+    │   └── voorbeelden/
+    │       └── feitelijk-geleverde-zorg/
+    │           ├── specificatie.json
+    │           └── project/     (zoals opgeslagen in Power BI Desktop)
     └── scripts/
         └── nieuw_rapport.py
 ```
@@ -35,9 +39,10 @@ odion-powerbi-rapporten.zip
 | `references/dax-patronen.md` | Vaste DAX-patronen, waaronder het afschermen van kleine aantallen |
 | `references/privacy-en-avg.md` | Dataminimalisatie, doelbinding, toegangsbeperking en een privacychecklist per rapport |
 | `references/pbip-opmaakpatronen.md` | Hoe Power BI instellingen opslaat in de bestanden, voor handmatige aanpassingen |
-| `assets/voorbeeld-specificatie.json` | Volledige specificatie van het rapport Feitelijk geleverde zorg (6 pagina's), vertrekpunt voor nieuwe rapporten |
-| `assets/odion-powerbi-thema.json` | Power BI-thema in de Odion-kleuren, om te importeren in een `.pbix` |
-| `assets/basisproject/` | Het voorbeeldrapport zoals Power BI Desktop het opslaat, met logo, vormen, `CLAUDE.md` en privacyblokkades in `.claude/` |
+| `assets/sjabloon-specificatie.json` | Vertrekpunt voor elk nieuw rapport: een eenvoudig rapport over cliënten in zorg (2 pagina's) met de vaste onderdelen |
+| `assets/huisstijl/` | Power BI-thema in de Odion-kleuren (`Odion.json`, ook te importeren in een `.pbix`), het logo en de cirkelvormen |
+| `assets/projectbestanden/` | Wat elk nieuw project meekrijgt: een `CLAUDE.md` met de privacyregels, privacyblokkades in `.claude/` en een `.gitignore` |
+| `assets/voorbeelden/feitelijk-geleverde-zorg/` | Uitgebreid voorbeeld met alle soorten visuals: de specificatie en het project zoals Power BI Desktop het opslaat |
 | `scripts/nieuw_rapport.py` | Maakt een compleet PBIP-project uit een specificatie |
 
 ## Wat doet Claude met deze skill?
@@ -62,7 +67,7 @@ Na het opslaan staat de servernaam in het project. Zet het project daarom nooit 
 
 ## Privacy en AVG
 
-- **Claude leest geen data**: geen queries, geen `dbt show`, geen databaseverbinding en niet de datacache van Power BI (`.pbi/`, `.abf`, `.pbix`). Het basisproject bevat een hook die zulke commando's in Claude Code blokkeert.
+- **Claude leest geen data**: geen queries, geen `dbt show`, geen databaseverbinding en niet de datacache van Power BI (`.pbi/`, `.abf`, `.pbix`). Elk nieuw project krijgt een hook die zulke commando's in Claude Code blokkeert.
 - **Plak geen echte cliëntgegevens in de chat**, ook niet in een screenshot. Deel alleen screenshots van geaggregeerde pagina's.
 - Elk ontwerp eindigt met de privacychecklist: welke persoonsgegevens geladen worden en waarom, welke pagina's op cliëntniveau zijn, of er rijbeveiliging is en hoe het rapport gedeeld mag worden.
 
@@ -76,17 +81,19 @@ Zie [Een skill installeren als organisatieskill](beheer.md#een-skill-installeren
 
 **Nieuwe marts of kolommen** werk je bij in de skill [odion-data-platform](odion-data-platform.md#bijwerken), niet hier.
 
-**Andere vormgeving** (nieuwe huisstijlkleuren, logo of indeling): pas `scripts/nieuw_rapport.py`, `assets/odion-powerbi-thema.json` en `assets/basisproject/` aan. Test door het voorbeeldrapport opnieuw te maken en te openen in Power BI Desktop:
+**Andere vormgeving** (nieuwe huisstijlkleuren, logo of indeling): pas `scripts/nieuw_rapport.py` en de bestanden in `assets/huisstijl/` aan. Test met het sjabloon en het uitgebreide voorbeeld, en open de uitkomst in Power BI Desktop:
 
 ```bash
-python odion-powerbi-rapporten/scripts/nieuw_rapport.py odion-powerbi-rapporten/assets/voorbeeld-specificatie.json testuitvoer
+python odion-powerbi-rapporten/scripts/nieuw_rapport.py odion-powerbi-rapporten/assets/sjabloon-specificatie.json testuitvoer
+python odion-powerbi-rapporten/scripts/nieuw_rapport.py odion-powerbi-rapporten/assets/voorbeelden/feitelijk-geleverde-zorg/specificatie.json testuitvoer
 ```
 
-Het script moet 6 pagina's, 94 visuals en 8 tabellen maken. Maak daarna een nieuwe ZIP (zie [Een skill aanpassen](beheer.md#een-skill-aanpassen)), commit die en werk de organisatieskill bij.
+Het sjabloon moet 2 pagina's, 31 visuals en 3 tabellen opleveren, het voorbeeld 6 pagina's, 94 visuals en 8 tabellen. Maak daarna een nieuwe ZIP (zie [Een skill aanpassen](beheer.md#een-skill-aanpassen)), commit die en werk de organisatieskill bij.
 
 ## Bekende beperkingen
 
 - Het script kent vier soorten inhoud: KPI-kaarten, staafdiagram, matrix en tabel. Andere visuals, rijbeveiliging (RLS) en normlijnen voegt Claude met de hand toe.
 - Maximaal 6 pagina's per rapport.
-- Het voorbeeldrapport heeft nog geen rijbeveiliging. De pagina's Locaties en Cliënten zijn op cliëntniveau.
+- Het sjabloon is nog niet geopend in Power BI Desktop. Het gebruikt dezelfde opmaak als het voorbeeld, maar controleer het één keer: openen, servernaam invullen, vernieuwen.
+- Het voorbeeld Feitelijk geleverde zorg heeft geen rijbeveiliging, terwijl de pagina's Locaties en Cliënten op cliëntniveau zijn. Neem dat niet zo over.
 - Zonder de skill odion-data-platform kent Claude de marts niet en vraagt Claude je om de kolomnamen.
