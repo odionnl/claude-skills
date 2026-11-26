@@ -14,8 +14,8 @@ Deze repository bevat de Claude-skills van Odion (zorgorganisatie, gehandicapten
 
 1. Pak de ZIP uit in de scratchpad, niet in de repo.
 2. Pas de bestanden aan.
-3. Maak de ZIP opnieuw met de skillmap bovenaan (`<skill>/SKILL.md`, niet `SKILL.md` in de root). `zip` is niet geïnstalleerd; gebruik Python `zipfile`.
-4. Controleer met `unzip -l skills/<skill>.zip`.
+3. Maak de ZIP opnieuw met de skillmap bovenaan (`<skill>/SKILL.md`, niet `SKILL.md` in de root). `zip` is niet geïnstalleerd; gebruik Python `zipfile`. Gebruik op Windows een `\\?\`-pad: de scratchpad plus diepe skillmappen komt boven 260 tekens.
+4. Controleer met `unzip -l skills/<skill>.zip`. claude.ai weigert paden dieper dan 10 mappen (de skillmap telt mee): controleer met `unzip -Z1 skills/<skill>.zip | awk -F/ '{print NF-1}' | sort -n | tail -1`.
 5. Werk `docs/<skill>.md` bij, en de tabel in `README.md` als naam, beschrijving of versie verandert.
 
 Bij een nieuwe skill: ZIP in `skills/`, documentatie in `docs/<skill>.md` (met `docs/odion-huisstijl.md` als voorbeeld) en een regel in de tabel in de README.
@@ -36,7 +36,7 @@ python -I onsdb/scripts/extract_schema.py pad/naar/onsdb-XXXX.pdf
 
 - De twee skills horen bij elkaar: odion-data-platform kent de marts (catalogus en conventies), odion-powerbi-rapporten bouwt de rapporten en verwijst voor marts naar odion-data-platform.
 - odion-data-platform haalt bij gebruik zelf de nieuwste marts op van `main`. `references/marts-catalogus.md` is alleen een reservekopie. Ververs die met `scripts/genereer_marts_catalogus.py` op een verse clone (leest alleen YAML; PyYAML staat niet in de standaard-Python hier, gebruik een venv in de scratchpad).
-- odion-powerbi-rapporten is algemeen: `assets/sjabloon-specificatie.json` is het startpunt, Feitelijk geleverde zorg staat alleen als voorbeeld in `assets/voorbeelden/`. Zet geen rapportspecifieke inhoud in `SKILL.md`, `assets/projectbestanden/` of `assets/huisstijl/`.
+- odion-powerbi-rapporten is algemeen: `assets/sjabloon-specificatie.json` is het startpunt, Feitelijk geleverde zorg staat alleen als voorbeeld in `assets/voorbeeld-feitelijk-geleverde-zorg/`. Zet geen rapportspecifieke inhoud in `SKILL.md`, `assets/projectbestanden/` of `assets/huisstijl/`.
 - Test `scripts/nieuw_rapport.py` in de scratchpad met beide specificaties: sjabloon = 2 pagina's, 31 visuals, 3 tabellen; voorbeeld = 6 pagina's, 94 visuals, 8 tabellen.
 - Zet nooit de servernaam van de database in een skill of in de documentatie. Gegenereerde projecten gebruiken de parameter `Server` met de waarde `<servernaam>`.
 

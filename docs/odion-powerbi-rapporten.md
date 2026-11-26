@@ -23,10 +23,9 @@ odion-powerbi-rapporten.zip
     │   ├── sjabloon-specificatie.json
     │   ├── huisstijl/           (thema Odion.json, logo en vormen)
     │   ├── projectbestanden/    (CLAUDE.md, .claude/ en .gitignore voor elk project)
-    │   └── voorbeelden/
-    │       └── feitelijk-geleverde-zorg/
-    │           ├── specificatie.json
-    │           └── project/     (zoals opgeslagen in Power BI Desktop)
+    │   └── voorbeeld-feitelijk-geleverde-zorg/
+    │       ├── specificatie.json
+    │       └── …                (het project zoals opgeslagen in Power BI Desktop)
     └── scripts/
         └── nieuw_rapport.py
 ```
@@ -42,7 +41,7 @@ odion-powerbi-rapporten.zip
 | `assets/sjabloon-specificatie.json` | Vertrekpunt voor elk nieuw rapport: een eenvoudig rapport over cliënten in zorg (2 pagina's) met de vaste onderdelen |
 | `assets/huisstijl/` | Power BI-thema in de Odion-kleuren (`Odion.json`, ook te importeren in een `.pbix`), het logo en de cirkelvormen |
 | `assets/projectbestanden/` | Wat elk nieuw project meekrijgt: een `CLAUDE.md` met de privacyregels, privacyblokkades in `.claude/` en een `.gitignore` |
-| `assets/voorbeelden/feitelijk-geleverde-zorg/` | Uitgebreid voorbeeld met alle soorten visuals: de specificatie en het project zoals Power BI Desktop het opslaat |
+| `assets/voorbeeld-feitelijk-geleverde-zorg/` | Uitgebreid voorbeeld met alle soorten visuals: de specificatie en het project zoals Power BI Desktop het opslaat |
 | `scripts/nieuw_rapport.py` | Maakt een compleet PBIP-project uit een specificatie |
 
 ## Wat doet Claude met deze skill?
@@ -85,7 +84,7 @@ Zie [Een skill installeren als organisatieskill](beheer.md#een-skill-installeren
 
 ```bash
 python odion-powerbi-rapporten/scripts/nieuw_rapport.py odion-powerbi-rapporten/assets/sjabloon-specificatie.json testuitvoer
-python odion-powerbi-rapporten/scripts/nieuw_rapport.py odion-powerbi-rapporten/assets/voorbeelden/feitelijk-geleverde-zorg/specificatie.json testuitvoer
+python odion-powerbi-rapporten/scripts/nieuw_rapport.py odion-powerbi-rapporten/assets/voorbeeld-feitelijk-geleverde-zorg/specificatie.json testuitvoer
 ```
 
 Het sjabloon moet 2 pagina's, 31 visuals en 3 tabellen opleveren, het voorbeeld 6 pagina's, 94 visuals en 8 tabellen. Maak daarna een nieuwe ZIP (zie [Een skill aanpassen](beheer.md#een-skill-aanpassen)), commit die en werk de organisatieskill bij.

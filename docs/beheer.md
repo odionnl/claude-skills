@@ -56,6 +56,8 @@ Verwijder je persoonlijke kopie zodra de skill als organisatieskill beschikbaar 
    cd werkmap && zip -r ../skills/odion-huisstijl.zip odion-huisstijl/
    ```
    Op Windows kan dat ook via de Verkenner: klik met de rechtermuisknop op de map `odion-huisstijl` → **Comprimeren naar ZIP-bestand**.
+
+   Let op: claude.ai weigert een ZIP met mappen die meer dan 10 niveaus diep liggen. De skillmap zelf telt mee. Je krijgt dan de melding *Zip file contains path more than 10 folders deep*.
 4. Commit de nieuwe ZIP en werk daarna de organisatieskill bij.
 
 Sommige skills hebben een eigen manier van bijwerken, zoals onsdb na een nieuwe OnsDB-versie. Zie daarvoor de documentatie van de skill.
