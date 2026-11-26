@@ -49,7 +49,7 @@ odion-powerbi-rapporten.zip
 - Vragen naar het doel van het rapport en of cliëntniveau echt nodig is. Voor de doelgroep kies je uit **management**, **teamleiders van een zorglocatie** of **overig**. Voor management maakt Claude alleen aantallen en percentages. Voor teamleiders kan het rapport ook cliëntniveau hebben, maar dan met rijbeveiliging op de eigen locatie. Bij overig vraagt Claude door voor wie het precies is.
 - Een datamodel ontwerpen (altijd Import-modus) en DAX-measures schrijven
 - Een PBIP-project maken in de Odion-vormgeving: logo, titel, ronde navigatieknoppen, paarse filterband, KPI-kaarten, cirkelvormen en voettekst
-- Een nieuwe of uitgebreide dbt-mart voorstellen als er iets ontbreekt, in plaats van zware Power Query of DAX
+- Een **mart-aanvraag** schrijven als er iets ontbreekt, in plaats van de logica in Power Query of DAX na te bouwen. Die dien je in bij de beheerder van het dataplatform. Zie [Rapportmakers en beheerder](odion-data-platform.md#rapportmakers-en-beheerder).
 - Voor `.pbix`-gebruikers: measures om te plakken, relaties als tabel en het thema om te importeren
 
 Claude kan Power BI Desktop niet openen. Je opent het project zelf en vult de eerste keer de servernaam in (zie hieronder). Daarna klik je op *Vernieuwen*. Krijg je een fout, stuur dan alleen de foutmelding terug.

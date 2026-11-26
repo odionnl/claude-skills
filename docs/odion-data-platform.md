@@ -3,7 +3,7 @@
 Met deze skill kent Claude de marts van het odion-data-platform: het dbt-project dat data uit Nedap Ons, ORTEC en RPA-audits omzet naar marts in de database `OdionDataPlatform` (schema `dbo_marts`). Claude weet welke marts er zijn, wat de grain en de kolommen zijn en welke kolommen persoonsgegevens bevatten.
 
 - **Download:** [skills/odion-data-platform.zip](../skills/odion-data-platform.zip)
-- **Gebruik:** Claude gebruikt de skill automatisch bij vragen over marts en kolommen, en bij het ontwerpen van een nieuwe mart. Bijvoorbeeld: *"Welke mart gebruik ik voor zorglegitimaties?"* of *"Ontwerp een mart voor het aantal verlopen zorgplannen per locatie"*.
+- **Gebruik:** Claude gebruikt de skill automatisch bij vragen over marts en kolommen, en bij het aanvragen of bouwen van een nieuwe mart. Bijvoorbeeld: *"Welke mart gebruik ik voor zorglegitimaties?"* of *"Schrijf een mart-aanvraag voor het aantal verlopen zorgplannen per locatie"*.
 
 ## Wat zit erin?
 
@@ -12,7 +12,8 @@ odion-data-platform.zip
 └── odion-data-platform/
     ├── SKILL.md
     ├── references/
-    │   └── marts-catalogus.md
+    │   ├── marts-catalogus.md
+    │   └── mart-aanvraag.md
     └── scripts/
         └── genereer_marts_catalogus.py
 ```
@@ -22,6 +23,7 @@ odion-data-platform.zip
 | `SKILL.md` | Instructies voor Claude: database en schema, privacyregels en -labels, hoe je marts kiest en de conventies voor nieuwe marts |
 | `scripts/genereer_marts_catalogus.py` | Maakt de catalogus (alle marts met grain, kolommen, beschrijving en een privacylabel per kolom) uit de YAML van het odion-data-platform |
 | `references/marts-catalogus.md` | Reservekopie van de catalogus, met bovenaan de commit en datum waar hij van komt |
+| `references/mart-aanvraag.md` | Het formaat van een mart-aanvraag, de checklist om een aanvraag te bouwen en de regels voor het wijzigen van bestaande marts |
 
 ## Altijd de nieuwste versie
 
@@ -37,7 +39,29 @@ Lukt dat niet, bijvoorbeeld omdat Claude geen internettoegang heeft, dan gebruik
 - Marts en kolommen opzoeken in de actuele catalogus, in plaats van te gokken
 - Kiezen tussen een momentopname (`mart_*_actueel`, `mart_*_per_client`) en een trend over tijd
 - De mart met de minste persoonsgegevens kiezen
-- Een nieuwe of uitgebreide mart voorstellen volgens de conventies van het project (naamgeving, sleutels, `is_*`-kolommen, tests in YAML, testcliënten uitsluiten)
+- Een mart-aanvraag schrijven als er iets ontbreekt (zie hieronder)
+- Voor de beheerder: een aanvraag bouwen volgens de conventies van het project (naamgeving, sleutels, `is_*`-kolommen, tests in YAML, testcliënten uitsluiten)
+
+## Rapportmakers en beheerder
+
+De marts zijn het vaste koppelpunt tussen twee rollen:
+
+| | Rapportmakers | Beheerder van het dataplatform |
+|---|---|---|
+| Werkt met | Power BI, met de skills odion-powerbi-rapporten en odion-data-platform | De dbt-repository, met de skill odion-data-platform in Claude Code |
+| Als er iets ontbreekt | Claude schrijft een **mart-aanvraag**: wat er nodig is, geen dbt-code | Bouwt de mart uit de aanvraag en laat hem reviewen |
+| Wijzigt | Rapporten | dbt-modellen, YAML en tests |
+
+**Een mart-aanvraag** beschrijft de vraag van het rapport, de doelgroep, de grain ("één rij per cliënt per maand"), de kolommen met definities in gewone taal, en welke persoonsgegevens nodig zijn en waarom. Claude vult hem in en levert hem als tekstbestand (`mart-aanvraag-<onderwerp>.md`). Dat bestand stuur je naar de beheerder.
+
+**Waar indienen?** Bij de beheerder van het dataplatform, via het kanaal dat daarvoor is afgesproken. **Niet** als GitHub-issue in odion-data-platform: die repository is openbaar.
+
+**Kan het rapport niet wachten?** Dan mag een tijdelijke berekening in Power BI, maar alleen met `TIJDELIJK: vervangen door <mart>` in de naam of beschrijving en met de aanvraag erbij.
+
+**Afspraken voor de beheerder**
+- Kolommen in bestaande marts niet zomaar hernoemen of verwijderen: eerst de nieuwe kolom toevoegen, de oude een tijd laten staan en de wijziging melden. Power BI-rapporten breken anders bij de volgende verversing.
+- Vaste rapporten registreren als dbt-*exposures*, zodat zichtbaar is welke rapporten een wijziging raakt.
+- Een gemergede mart staat pas na de volgende pipelinerun in `dbo_marts`.
 
 ## Samenhang met andere skills
 
