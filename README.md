@@ -1,66 +1,20 @@
 # Claude Skills
 
-Een verzameling aangepaste skills voor gebruik van Claude Code binnen Odion.
-
-## Wat zijn skills?
-
-Skills breiden Claude Code uit met domeinspecifieke kennis, templates en instructies. Een skill is een map met daarin:
-
-- `SKILL.md` — de skilldefinitie met een naam, beschrijving en instructies voor Claude
-- `assets/` — templates en herbruikbare bestanden die Claude kan gebruiken
-- `references/` — referentiemateriaal dat Claude kan raadplegen (richtlijnen, specificaties, documentatie)
-
-Claude laadt geïnstalleerde skills automatisch en gebruikt ze wanneer ze relevant zijn voor de taak.
-
-## Een skill installeren
-
-### Via claude.ai (aanbevolen)
-
-1. Pak de skillmap in als ZIP-bestand:
-   ```bash
-   cd skills && zip -r odion-brand.zip odion-brand/
-   ```
-2. Ga naar [claude.ai](https://claude.ai) → **Settings** → **Capabilities**
-3. Scroll naar het onderdeel **Skills** en klik op **Upload skill**
-4. Upload het ZIP-bestand
-5. Zet de toggle aan om de skill te activeren
-
-### Via Claude Code (terminal)
-
-Kopieer de skillmap naar `~/.claude/skills/`:
-
-```bash
-cp -r skills/odion-brand ~/.claude/skills/
-```
+Aangepaste skills voor het gebruik van Claude binnen Odion. Een skill geeft Claude extra kennis en instructies voor een bepaald onderwerp. Claude gebruikt de skill automatisch zodra die relevant is voor je vraag.
 
 ## Skills
 
-| Skill | Beschrijving |
-|-------|-------------|
-| [odion-brand](skills/odion-brand/) | Maak websites en webapps in de huisstijl van Odion (kleuren, typografie, componenten) |
+| Skill | Beschrijving | Documentatie | Download |
+|-------|-------------|--------------|----------|
+| odion-huisstijl | Websites en webapps in de huisstijl van Odion | [docs/odion-huisstijl.md](docs/odion-huisstijl.md) | [ZIP](skills/odion-huisstijl.zip) |
+| onsdb | T-SQL-queries en dbt-modellen voor OnsDB (Nedap Ons, schemaversie 4234) | [docs/onsdb.md](docs/onsdb.md) | [ZIP](skills/onsdb.zip) |
 
-## Een skill maken
+## Installeren en beheren
 
-### Via claude.ai
+De skills zijn als organisatieskill beschikbaar voor iedereen bij Odion. Een beheerder (Owner) uploadt de ZIP via claude.ai → **Admin settings** → **Capabilities** → **Skills**.
 
-1. Ga naar [claude.ai](https://claude.ai) → **Settings** → **Capabilities**
-2. Zorg dat **Code execution** aanstaat
-3. Scroll naar **Skills** en klik op **Add**
-4. Kies een van de opties:
-   - **Write skill instructions** — vul direct een naam, beschrijving en instructies in (snelste optie)
-   - **Create with Claude** — Claude stelt vragen en bouwt de skill voor je
-   - **Upload a skill** — upload een bestaand `.zip`- of `.skill`-bestand
+In [docs/beheer.md](docs/beheer.md) staan de volledige stappen voor installeren, bijwerken, aanpassen en nieuwe skills maken.
 
-### Via de terminal (voor dit project)
+## Privacy
 
-Kopieer de [template](template/) als startpunt en vul de `SKILL.md` in:
-
-```bash
-cp -r template skills/mijn-skill
-```
-
-Installeer de skill in Claude Code:
-
-```bash
-cp -r skills/mijn-skill ~/.claude/skills/
-```
+Zet nooit persoonsgegevens van cliënten of medewerkers in een skill, ook niet als voorbeeld. Gebruik fictieve voorbeelddata.

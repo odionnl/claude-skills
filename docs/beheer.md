@@ -1,0 +1,77 @@
+# Skills beheren
+
+Hoe je skills uit deze repository installeert, bijwerkt, aanpast en nieuwe skills maakt. De namen van menu's in claude.ai kunnen iets afwijken als de interface verandert.
+
+## Een skill installeren als organisatieskill
+
+Een organisatieskill wordt één keer door een beheerder geüpload en is daarna beschikbaar voor iedereen in de Odion-organisatie. Je hebt hiervoor de rol **Owner** of **Primary Owner** in de Claude-organisatie nodig.
+
+Hieronder staan de stappen, met odion-huisstijl als voorbeeld:
+
+1. **Download de ZIP** uit deze repository: [skills/odion-huisstijl.zip](../skills/odion-huisstijl.zip).
+2. Ga naar [claude.ai](https://claude.ai) → **Admin settings** → **Capabilities**.
+3. Controleer dat **Code execution and file creation** aanstaat voor de organisatie. Skills werken niet zonder deze optie.
+4. Controleer dat **Skills** aanstaat voor de organisatie.
+5. Klik bij de organisatieskills op **Upload skill** en kies `odion-huisstijl.zip`.
+6. Controleer na het uploaden dat de skill in de lijst staat met de juiste naam en beschrijving.
+7. Laat een collega controleren of de skill zichtbaar is onder **Settings** → **Capabilities** → **Skills**. Organisatieskills staan daar standaard aan; gebruikers kunnen ze zelf uitzetten.
+8. Test de skill met de testvraag uit de documentatie van de skill.
+
+### Een organisatieskill bijwerken
+
+1. Pas de skill aan (zie [Een skill aanpassen](#een-skill-aanpassen)) en commit de nieuwe ZIP.
+2. Upload de nieuwe ZIP via **Admin settings** → **Capabilities** → **Skills**. Vervang de bestaande skill met dezelfde naam, of verwijder eerst de oude versie en upload daarna de nieuwe.
+3. Test de skill opnieuw.
+
+## Een skill voor jezelf installeren
+
+Wil je een skill eerst zelf testen voordat hij organisatiebreed wordt uitgerold:
+
+- **claude.ai**: ga naar **Settings** → **Capabilities** → **Skills**, klik op **Upload skill** en kies de ZIP.
+- **Claude Code**: pak de ZIP uit in `~/.claude/skills/`:
+  ```bash
+  unzip skills/odion-huisstijl.zip -d ~/.claude/skills/
+  ```
+
+Verwijder je persoonlijke kopie zodra de skill als organisatieskill beschikbaar is. Dan gebruik je niet per ongeluk een verouderde versie.
+
+## Een skill aanpassen
+
+1. Pak de ZIP uit:
+   ```bash
+   unzip skills/odion-huisstijl.zip -d werkmap/
+   ```
+2. Pas de bestanden in `werkmap/odion-huisstijl/` aan.
+3. Pak de map weer in. De skillmap moet bovenaan in de ZIP staan, dus zip vanuit de bovenliggende map:
+   ```bash
+   cd werkmap && zip -r ../skills/odion-huisstijl.zip odion-huisstijl/
+   ```
+   Op Windows kan dat ook via de Verkenner: klik met de rechtermuisknop op de map `odion-huisstijl` → **Comprimeren naar ZIP-bestand**.
+4. Commit de nieuwe ZIP en werk daarna de organisatieskill bij.
+
+Sommige skills hebben een eigen manier van bijwerken, zoals onsdb na een nieuwe OnsDB-versie. Zie daarvoor de documentatie van de skill.
+
+## Een nieuwe skill maken
+
+### Via claude.ai
+
+1. Ga naar [claude.ai](https://claude.ai) → **Settings** → **Capabilities** → **Skills**.
+2. Klik op **Add** en kies een van de opties:
+   - **Write skill instructions**: vul direct een naam, beschrijving en instructies in (snelste optie)
+   - **Create with Claude**: Claude stelt vragen en bouwt de skill voor je
+   - **Upload a skill**: upload een bestaand `.zip`- of `.skill`-bestand
+
+### Via deze repository
+
+1. Kopieer de [template](../template/) als startpunt:
+   ```bash
+   cp -r template mijn-skill
+   ```
+2. Vul in `mijn-skill/SKILL.md` de `name` (gelijk aan de mapnaam), de `description` en de instructies in.
+3. Voeg eventueel `assets/`, `references/` of `scripts/` toe.
+4. Maak er een ZIP van en zet die in `skills/`:
+   ```bash
+   zip -r skills/mijn-skill.zip mijn-skill/
+   ```
+5. Schrijf de documentatie in `docs/mijn-skill.md`. Gebruik [odion-huisstijl.md](odion-huisstijl.md) als voorbeeld.
+6. Voeg de skill toe aan de tabel in de [README](../README.md).
