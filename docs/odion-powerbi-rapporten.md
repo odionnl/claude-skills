@@ -46,7 +46,7 @@ odion-powerbi-rapporten.zip
 
 ## Wat doet Claude met deze skill?
 
-- Vragen naar het doel van het rapport en of cliëntniveau echt nodig is. Voor de doelgroep kies je uit **management**, **teamleiders van een zorglocatie** of **overig**. Voor management maakt Claude alleen aantallen en percentages. Voor teamleiders kan het rapport ook cliëntniveau hebben, maar dan met rijbeveiliging op de eigen locatie. Bij overig vraagt Claude door voor wie het precies is.
+- Vragen naar het doel van het rapport en of cliëntniveau echt nodig is. Voor de doelgroep kies je uit **management**, **teamleiders van een zorglocatie**, **ondersteunende diensten** of **zorgmedewerker(s)**. Voor management en ondersteunende diensten maakt Claude aantallen en percentages, zonder cliëntniveau. Voor teamleiders kan het rapport ook cliëntniveau hebben, en voor zorgmedewerkers wordt het een werklijst voor de eigen cliënten; beide dan met rijbeveiliging op de eigen locatie of het eigen team. Typ je zelf een andere doelgroep, dan vraagt Claude door voor wie het precies is.
 - Een datamodel ontwerpen (altijd Import-modus) en DAX-measures schrijven
 - Een PBIP-project maken in de Odion-vormgeving: logo, titel, ronde navigatieknoppen, paarse filterband, KPI-kaarten, cirkelvormen en voettekst
 - Een **mart-aanvraag** schrijven als er iets ontbreekt, in plaats van de logica in Power Query of DAX na te bouwen. Die dien je in bij de beheerder van het dataplatform. Zie [Rapportmakers en beheerder](odion-data-platform.md#rapportmakers-en-beheerder).
