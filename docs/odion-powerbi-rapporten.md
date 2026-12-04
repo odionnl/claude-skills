@@ -91,7 +91,8 @@ Het sjabloon moet 2 pagina's, 31 visuals en 3 tabellen opleveren, het voorbeeld 
 
 ## Bekende beperkingen
 
-- Het script kent vier soorten inhoud: KPI-kaarten, staafdiagram, matrix en tabel. Andere visuals, rijbeveiliging (RLS) en normlijnen voegt Claude met de hand toe.
+- Het script kent vier soorten inhoud: KPI-kaarten, staafdiagram, matrix en tabel. Een staafdiagram kan ook een verdeling tonen (gestapeld of 100%-gestapeld, met een paarse kleurschaal per categorie), en een matrix een heatmap (via kleurmeasures, zie `references/dax-patronen.md`). Andere visuals, rijbeveiliging (RLS) en normlijnen voegt Claude met de hand toe.
+- In Claude Code (organisatieskill, automatisch gesynchroniseerd) ontbreken bestanden waarvan de naam met een punt begint, zoals `assets/projectbestanden/.gitignore` en `.claude/`. Het script schrijft de `.gitignore` dan zelf en meldt dat `.claude/` ontbreekt; kopieer die map uit de ZIP in deze repository naar de projectmap.
 - Maximaal 6 pagina's per rapport.
 - Het sjabloon is nog niet geopend in Power BI Desktop. Het gebruikt dezelfde opmaak als het voorbeeld, maar controleer het één keer: openen, servernaam invullen, vernieuwen.
 - Het voorbeeld Feitelijk geleverde zorg heeft geen rijbeveiliging, terwijl de pagina's Locaties en Cliënten op cliëntniveau zijn. Neem dat niet zo over.
