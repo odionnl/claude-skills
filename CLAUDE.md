@@ -52,4 +52,6 @@ python -I onsdb/scripts/extract_schema.py pad/naar/onsdb-XXXX.pdf
 ## Schrijfstijl en git
 
 - Documentatie is in het Nederlands, kort en voor collega's die geen ontwikkelaar hoeven te zijn.
-- Werk direct op `main`, zonder worktrees. Commit en push alleen als daarom gevraagd wordt.
+- Werk op een eigen branch in deze map, zonder worktrees. Wijzigingen gaan via een pull request naar `main`.
+- Push nooit direct naar `main`, ook niet als het account de branchregel op GitHub mag overslaan.
+- Commit, push en een pull request openen of samenvoegen alleen als daarom gevraagd wordt.
