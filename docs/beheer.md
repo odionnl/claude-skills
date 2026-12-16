@@ -18,7 +18,7 @@ Hieronder staan de stappen, met odion-huisstijl als voorbeeld:
 
 ### Een organisatieskill bijwerken
 
-1. Pas de skill aan (zie [Een skill aanpassen](#een-skill-aanpassen)) en commit de nieuwe ZIP.
+1. Pas de skill aan (zie [Een skill aanpassen](#een-skill-aanpassen)) en zet de nieuwe ZIP via een pull request op `main`.
 2. Ga naar [claude.ai/admin-settings/skills](https://claude.ai/admin-settings/skills) en klik bij de skill op het **⋯**-menu.
 3. Kies **Upload new version** en upload de nieuwe ZIP. Het versienummer in de lijst gaat dan omhoog (bijvoorbeeld van v1 naar v2).
 4. Test de skill opnieuw.
@@ -58,7 +58,8 @@ Verwijder je persoonlijke kopie zodra de skill als organisatieskill beschikbaar 
    Op Windows kan dat ook via de Verkenner: klik met de rechtermuisknop op de map `odion-huisstijl` → **Comprimeren naar ZIP-bestand**.
 
    Let op: claude.ai weigert een ZIP met mappen die meer dan 10 niveaus diep liggen. De skillmap zelf telt mee. Je krijgt dan de melding *Zip file contains path more than 10 folders deep*.
-4. Commit de nieuwe ZIP en werk daarna de organisatieskill bij.
+4. Commit de nieuwe ZIP op een eigen branch en open een pull request. Wijzigingen gaan nooit direct naar `main`.
+5. Werk de organisatieskill bij zodra de pull request is samengevoegd.
 
 Sommige skills hebben een eigen manier van bijwerken, zoals onsdb na een nieuwe OnsDB-versie. Zie daarvoor de documentatie van de skill.
 
