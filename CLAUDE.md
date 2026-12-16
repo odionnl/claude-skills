@@ -36,8 +36,12 @@ python -I onsdb/scripts/extract_schema.py pad/naar/onsdb-XXXX.pdf
 
 - De twee skills horen bij elkaar: odion-data-platform kent de marts (catalogus en conventies), odion-powerbi-rapporten bouwt de rapporten en verwijst voor marts naar odion-data-platform.
 - odion-data-platform haalt bij gebruik zelf de nieuwste marts op van `main`. `references/marts-catalogus.md` is alleen een reservekopie. Ververs die met `scripts/genereer_marts_catalogus.py` op een verse clone (leest alleen YAML; PyYAML staat niet in de standaard-Python hier, gebruik een venv in de scratchpad).
-- odion-powerbi-rapporten is algemeen: `assets/sjabloon-specificatie.json` is het startpunt, Feitelijk geleverde zorg staat alleen als voorbeeld in `assets/voorbeeld-feitelijk-geleverde-zorg/`. Zet geen rapportspecifieke inhoud in `SKILL.md`, `assets/projectbestanden/` of `assets/huisstijl/`.
-- Test `scripts/nieuw_rapport.py` in de scratchpad met beide specificaties: sjabloon = 2 pagina's, 31 visuals, 3 tabellen; voorbeeld = 6 pagina's, 94 visuals, 8 tabellen.
+- odion-powerbi-rapporten haalt bij gebruik zelf het sjabloon en de voorbeelden op uit de **besloten** repo odionnl/powerbi-rapporten. Pas script, specificaties, opmaakpatronen en huisstijl daar aan, niet hier. De map `sjabloon/` in de ZIP is alleen een reservekopie voor wie geen toegang heeft.
+- Reservekopie verversen: verse `git clone --depth 1` van powerbi-rapporten in de scratchpad, `sjabloon/` in zijn geheel vervangen, `voorbeelden.md` weglaten en `VERSIE.txt` (commit en datum) opnieuw maken. Stappen: `docs/odion-powerbi-rapporten.md`. Wijzig de kopie niet met de hand.
+- **Deze repo is openbaar.** Zet verder niets uit powerbi-rapporten in een skill of in de documentatie, en controleer een ververste kopie op servernamen, namen en andere interne informatie.
+- odion-powerbi-rapporten is algemeen: zet geen rapportspecifieke inhoud in `SKILL.md`, `references/` of `assets/projectbestanden/`.
+- Test `sjabloon/nieuw_rapport.py` in de scratchpad vanuit de uitgepakte ZIP met beide specificaties: sjabloon = 2 pagina's, 31 visuals, 3 tabellen; voorbeeld = 6 pagina's, 94 visuals, 8 tabellen. In beide projecten horen `CLAUDE.md`, `.gitignore` en `.claude/` te staan.
+- Houd paden in de ZIP kort: de map waarin Claude Code een organisatieskill installeert is zelf al zo'n 175 tekens, en boven 260 kan Python op Windows een bestand niet openen. Zet er dus geen PBIP-project in.
 - Zet nooit de servernaam van de database in een skill of in de documentatie. Gegenereerde projecten gebruiken de parameter `Server` met de waarde `<servernaam>`.
 
 ## Privacy (AVG)
